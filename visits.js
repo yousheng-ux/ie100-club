@@ -8,6 +8,17 @@
 (function () {
   var VISITS = [
     {
+      href: 'visit-boyite.html',
+      title: 'IE100企业参访之走进广州博依特智能 共探流程工业数智化新机遇',
+      company: '广州博依特智能',
+      host: '李继庚董事长',
+      ind: '科技创新',
+      reg: '中国大陆',
+      date: '11月13日',
+      img: 'Event%20Photos/企业参访/广州博依特智能/by-1-web.jpg',
+      featured: true
+    },
+    {
       href: 'visit-gangbo.html',
       title: 'IE100走进广东港博电力科技，观摩新能源企业国际化实力',
       company: '广东港博电力科技',
@@ -15,8 +26,7 @@
       ind: '制造工业',
       reg: '中国大陆',
       date: '11月',
-      img: 'Event%20Photos/企业参访/广东港博电力/gb-1-web.jpg',
-      featured: true
+      img: 'Event%20Photos/企业参访/广东港博电力/gb-1-web.jpg'
     },
     {
       href: 'visit-sibakerui.html',
