@@ -9,6 +9,7 @@ admin/SETUP.md
 admin/SECURITY-SETUP.md
 admin/使用指南.md
 admin/supabase-setup.sql
+docs/superpowers/
 
 # Event photo/video originals stay local; only web-sized copies are published
 Event Photos/**/*.JPG
