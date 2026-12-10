@@ -1,54 +1,53 @@
 // ===== 企业参访 (Company Visits) — list on visits.html =====
-// Add one entry per published visit, newest first. The featured visit is the cover
-// (hard-coded in visits.html) and is left out of the cards below it. Cards appear
-// as soon as there is a second visit; the filter bar only once there are TOOLS_MIN
-// visits, so the page never shows a lonely filter or a "1 篇" count.
-//
-// ind must be one of INDUSTRIES; reg is the region label shown on cards/filters.
+// The list between the VISITS markers is generated from content/visits/*.json by
+// tools/rebuild-visits.mjs and by the admin: do not edit it by hand. Newest first;
+// the first entry is featured, shown as the cover in visits.html and left out of the
+// cards below it. Cards appear as soon as there is a second visit; the filter bar only
+// once there are TOOLS_MIN visits, so the page never shows a lonely filter or a "1 篇" count.
 (function () {
-  var VISITS = [
+  var VISITS = /* VISITS:start */[
     {
-      href: 'visit-boyite.html',
-      title: 'IE100企业参访之走进广州博依特智能 共探流程工业数智化新机遇',
-      company: '广州博依特智能',
-      host: '李继庚董事长',
-      ind: '科技创新',
-      reg: '中国大陆',
-      date: '11月13日',
-      img: 'Event%20Photos/企业参访/广州博依特智能/by-1-web.jpg',
-      featured: true
+      "href": "visit-boyite.html",
+      "title": "IE100企业参访之走进广州博依特智能，共探流程工业数智化新机遇",
+      "company": "广州博依特智能",
+      "host": "李继庚董事长",
+      "ind": "科技创新",
+      "reg": "中国大陆",
+      "date": "11月13日",
+      "img": "Event%20Photos/企业参访/广州博依特智能/by-1-web.jpg",
+      "featured": true
     },
     {
-      href: 'visit-gangbo.html',
-      title: 'IE100走进广东港博电力科技，观摩新能源企业国际化实力',
-      company: '广东港博电力科技',
-      host: '皮秋如董事长',
-      ind: '制造工业',
-      reg: '中国大陆',
-      date: '11月',
-      img: 'Event%20Photos/企业参访/广东港博电力/gb-1-web.jpg'
+      "href": "visit-gangbo.html",
+      "title": "IE100走进广东港博电力科技，观摩新能源企业国际化实力",
+      "company": "广东港博电力科技",
+      "host": "皮秋如董事长",
+      "ind": "制造工业",
+      "reg": "中国大陆",
+      "date": "11月",
+      "img": "Event%20Photos/企业参访/广东港博电力/gb-1-web.jpg"
     },
     {
-      href: 'visit-sibakerui.html',
-      title: 'IE100会员企业参访之走进中国天津斯巴克瑞汽车电子',
-      company: '天津斯巴克瑞汽车电子',
-      host: '蔡总 · 总经理',
-      ind: '制造工业',
-      reg: '中国大陆',
-      date: '',
-      img: 'Event%20Photos/企业参访/斯巴克瑞/sbkr-1-web.jpg?v=2'
+      "href": "visit-sibakerui.html",
+      "title": "IE100会员企业参访之走进中国天津斯巴克瑞汽车电子",
+      "company": "天津斯巴克瑞汽车电子",
+      "host": "蔡总 · 总经理",
+      "ind": "制造工业",
+      "reg": "中国大陆",
+      "date": "10月",
+      "img": "Event%20Photos/企业参访/斯巴克瑞/sbkr-1-web.jpg?v=2"
     },
     {
-      href: 'visit-black-sesame.html',
-      title: 'IE100会员企业参访系列之走进黑芝麻智能科技',
-      company: '黑芝麻智能科技',
-      host: '徐劲博士 · 黑芝麻智能科技（新加坡）总经理',
-      ind: '科技创新',
-      reg: '',
-      date: '9月18日',
-      img: 'Event%20Photos/企业参访/visit-3-web.jpg'
+      "href": "visit-black-sesame.html",
+      "title": "IE100会员企业参访系列之走进黑芝麻智能科技",
+      "company": "黑芝麻智能科技",
+      "host": "徐劲博士 · 黑芝麻智能科技（新加坡）总经理",
+      "ind": "科技创新",
+      "reg": "",
+      "date": "9月18日",
+      "img": "Event%20Photos/企业参访/visit-3-web.jpg"
     }
-  ];
+  ]/* VISITS:end */;
 
   var INDUSTRIES = ['制造工业', '地产建筑', '金融投资', '科技创新', '消费品牌', '医疗健康', '贸易物流', '酒店文旅', '教育培训', '专业服务'];
   var TOOLS_MIN = 6;

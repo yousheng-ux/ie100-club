@@ -766,6 +766,9 @@
     .visit-fig { margin: 0 0 30px; }
     .visit-fig img { width: 100%; height: auto; }
     .visit-fig figcaption { margin-top: 12px; font-size: 13px; color: var(--slate); letter-spacing: 0.02em; }
+    /* image sizes chosen in the admin: 大 = no class, 中 = size-m, 小 = size-s (on .visit-fig or .visit-pair) */
+    .visit-prose .size-m { width: 75%; margin-left: auto; margin-right: auto; }
+    .visit-prose .size-s { width: 50%; margin-left: auto; margin-right: auto; }
 
     @media (max-width: 1023px) {
       .visit-grid { grid-template-columns: repeat(2, 1fr); }
@@ -773,8 +776,10 @@
     @media (max-width: 900px) {
       .visit-cover, .visit-body { grid-template-columns: 1fr; }
       .visit-profile { position: static; }
+      .visit-prose .size-s { width: 75%; }
     }
     @media (max-width: 560px) {
+      .visit-prose .size-m, .visit-prose .size-s { width: 100%; }
       .visit-grid { grid-template-columns: 1fr; }
       .visit-themes { width: auto; row-gap: 14px; }
       .visit-themes div { padding-right: 14px; margin-right: 14px; }

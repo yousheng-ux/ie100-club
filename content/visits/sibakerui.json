@@ -1,0 +1,112 @@
+{
+  "slug": "sibakerui",
+  "title": "IE100会员企业参访之\n走进中国天津斯巴克瑞汽车电子",
+  "company": "天津斯巴克瑞汽车电子股份有限公司",
+  "companyEn": "Sparktronic",
+  "short": "天津斯巴克瑞汽车电子",
+  "host": "蔡总 · 总经理",
+  "industry": "制造工业",
+  "region": "中国大陆",
+  "date": "2026-10",
+  "description": "IE100国际企业家俱乐部赴中国天津参访会员企业—天津斯巴克瑞汽车电子股份有限公司，实地探访汽车零部件智能制造基地，交流实业创新与全球化发展经验。",
+  "profile": [
+    {
+      "label": "行业",
+      "value": "制造工业 · 汽车零部件"
+    },
+    {
+      "label": "成立",
+      "value": "2006 年"
+    },
+    {
+      "label": "主营",
+      "value": "干式点火线圈 · 900 余款产品型号"
+    },
+    {
+      "label": "资质",
+      "value": "国家级专精特新“小巨人” · 高新技术企业"
+    },
+    {
+      "label": "认证",
+      "value": "IATF16949 · ISO14001 · AEO 高级认证"
+    },
+    {
+      "label": "接待",
+      "value": "蔡总 · 总经理、IE100 会员"
+    },
+    {
+      "label": "参访地点",
+      "value": "中国天津"
+    },
+    {
+      "label": "官网",
+      "value": "<a href=\"http://ignition-coil.com/home.aspx\" target=\"_blank\" rel=\"noopener\">ignition-coil.com</a>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "size": "l",
+      "images": [
+        {
+          "src": "Event Photos/企业参访/斯巴克瑞/sbkr-1-web.jpg?v=2",
+          "caption": "IE100 一行在斯巴克瑞大厅合影"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "html": "近日，IE100国际企业家俱乐部赴中国天津参访会员企业—天津斯巴克瑞汽车电子股份有限公司，实地探访汽车零部件智能制造基地，交流实业创新与全球化发展经验。"
+    },
+    {
+      "type": "image",
+      "size": "l",
+      "images": [
+        {
+          "src": "Event Photos/企业参访/斯巴克瑞/sbkr-2-web.jpg?v=2",
+          "caption": "斯巴克瑞企业文化展厅"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "html": "斯巴克瑞总经理、IE100会员蔡总热情接待，蔡总陪同大家参观并介绍生产流程、技术研发体系、核心产品与海外市场布局。"
+    },
+    {
+      "type": "text",
+      "html": "天津斯巴克瑞作为国家级专精特新“小巨人”、高新技术企业，于2006年成立，主营干式点火线圈，拥有900余款产品型号，适配全球多数车型，同时服务摩托艇、园林机械等动力配套领域。企业手握近百项专利，具备IATF16949、ISO14001、AEO高级认证，产品配套国内车企，远销欧美、东南亚多国。"
+    },
+    {
+      "type": "text",
+      "html": "公司网站：<a href=\"http://ignition-coil.com/home.aspx\" target=\"_blank\" rel=\"noopener\">http://ignition-coil.com/home.aspx</a>"
+    },
+    {
+      "type": "text",
+      "html": "会员们围绕汽车零部件供应链、海外市场开拓、跨境贸易、企业精细化运营等议题交流探讨，互通产业信息，挖掘潜在合作机会。"
+    },
+    {
+      "type": "image",
+      "size": "l",
+      "images": [
+        {
+          "src": "Event Photos/企业参访/斯巴克瑞/sbkr-3-web.jpg?v=2",
+          "caption": "低空经济项目产品展示"
+        },
+        {
+          "src": "Event Photos/企业参访/斯巴克瑞/sbkr-4-web.jpg?v=2",
+          "caption": "点火线圈产品展示"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "作为链接海内外企业家的商务平台，\nIE100致力于助力企业家双向布局、共谋发展。",
+      "cite": "— IE100 俱乐部"
+    },
+    {
+      "type": "text",
+      "html": "本次参访，让会员直观感受细分赛道制造企业的硬核实力，为后续产业合作、出海布局带来新启发。"
+    }
+  ],
+  "hidden": false
+}
