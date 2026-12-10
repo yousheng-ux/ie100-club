@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { splice, hasKey } from '../admin/lib/splice.js';
+import { splice, hasKey } from '../engine/lib/splice.js';
 
 const SRC = `<section>
   <h1 data-cms="p.title">旧标题<br>第二行</h1>

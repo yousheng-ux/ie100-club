@@ -3,8 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { renderVisit } from '../admin/lib/render-visit.js';
-import { renderVisitsJs, renderVisitsHtml } from '../admin/lib/render-list.js';
+import { renderVisit } from '../engine/lib/render-visit.js';
+import { renderVisitsJs, renderVisitsHtml } from '../engine/lib/render-list.js';
 
 const readText = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const visits = readdirSync('content/visits')
@@ -12,7 +12,7 @@ const visits = readdirSync('content/visits')
   .map((f) => JSON.parse(readText('content/visits/' + f)));
 
 test('every visit page matches its content file', () => {
-  const shell = readText('admin/templates/visit-shell.html');
+  const shell = readText('engine/templates/visit-shell.html');
   assert.ok(visits.length >= 4);
   for (const v of visits) {
     if (v.hidden) continue;

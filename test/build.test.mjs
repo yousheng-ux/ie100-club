@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildVisitFiles } from '../admin/lib/build.js';
+import { buildVisitFiles } from '../engine/lib/build.js';
 
 const mk = (slug, extra = {}) => ({
   slug, date: '2026-01', title: 't', company: 'c', industry: 'i', profile: [], blocks: [], ...extra

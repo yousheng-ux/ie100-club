@@ -2,7 +2,7 @@
 // Usage: node tools/rebuild-visits.mjs          write changed files
 //        node tools/rebuild-visits.mjs --check  exit 1 if any file is out of date
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { buildVisitFiles } from '../admin/lib/build.js';
+import { buildVisitFiles } from '../engine/lib/build.js';
 
 const check = process.argv.includes('--check');
 const read = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
@@ -11,7 +11,7 @@ const visits = readdirSync('content/visits')
   .map((f) => JSON.parse(read('content/visits/' + f)));
 
 const files = buildVisitFiles({
-  shell: read('admin/templates/visit-shell.html'),
+  shell: read('engine/templates/visit-shell.html'),
   visitsJs: read('visits.js'),
   visitsHtml: read('visits.html'),
   visits

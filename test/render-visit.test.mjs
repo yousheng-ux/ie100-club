@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderVisit, renderMain, pageTitleOf, descriptionOf } from '../admin/lib/render-visit.js';
+import { renderVisit, renderMain, pageTitleOf, descriptionOf } from '../engine/lib/render-visit.js';
 
 const SHELL = '<title>{{title}} — 国际企业家100俱乐部</title><meta name="description" content="{{description}}" />\n{{main}}<footer></footer>';
 

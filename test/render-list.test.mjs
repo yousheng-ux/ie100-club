@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sortVisits, toCard, hostOf, renderVisitsJs, renderCover, renderVisitsHtml } from '../admin/lib/render-list.js';
+import { sortVisits, toCard, hostOf, renderVisitsJs, renderCover, renderVisitsHtml } from '../engine/lib/render-list.js';
 
 const v = (slug, date, extra = {}) => ({
   slug, date, title: slug + '标题', company: slug + '有限公司', industry: '制造工业',

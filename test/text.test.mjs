@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   escapeHtml, nl2br, brToNl, flattenTitle, encodePath, decodePath, plainText,
   truncate, dateKey, dateLabel, inferShort, isValidSlug, splitPaste
-} from '../admin/lib/text.js';
+} from '../engine/lib/text.js';
 
 test('escapeHtml escapes the five HTML characters and handles null', () => {
   assert.equal(escapeHtml(`<a href="x">'&'</a>`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;');
