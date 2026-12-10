@@ -115,8 +115,7 @@ ${renderBlocks(v)}
 }
 
 export function renderVisit(v, shell) {
-  return shell
-    .replace('{{title}}', () => escapeHtml(pageTitleOf(v)))
-    .replace('{{description}}', () => escapeHtml(descriptionOf(v)))
-    .replace('{{main}}', () => renderMain(v));
+  // One pass, so text inside one slot is never mistaken for another slot.
+  const slots = { title: escapeHtml(pageTitleOf(v)), description: escapeHtml(descriptionOf(v)), main: renderMain(v) };
+  return shell.replace(/\{\{(title|description|main)\}\}/g, (_, k) => slots[k]);
 }

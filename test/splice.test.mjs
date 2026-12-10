@@ -64,3 +64,20 @@ test('every marker on every page can be spliced, changing exactly one region', (
   }
   assert.ok(count > 200, 'expected the existing markers, found ' + count);
 });
+
+test('img: a background-image value cannot break out of the style attribute', () => {
+  const out = splice(SRC, 'p.bg', 'img', 'x.jpg" onmouseover="alert(1)');
+  assert.ok(!out.includes('onmouseover="'));
+  assert.match(out, /style="background-image:url\('x\.jpg%22%20onmouseover=%22alert%281%29'\)"/);
+});
+
+test('img: background-image keeps encoded paths and Chinese, encodes spaces', () => {
+  assert.match(splice(SRC, 'p.bg', 'img', 'KV%20Image/图 x.jpg'), /url\('KV%20Image\/图%20x\.jpg'\)/);
+  assert.match(splice(SRC, 'p.bg', 'img', 'KV%20Image/x.jpg'), /url\('KV%20Image\/x\.jpg'\)/);
+});
+
+test('img: the <img src> value is escaped as an HTML attribute', () => {
+  const out = splice(SRC, 'p.img', 'img', 'a.jpg" onerror="x');
+  assert.ok(!out.includes('onerror="'));
+  assert.match(out, /src="a\.jpg&quot; onerror=&quot;x"/);
+});

@@ -85,3 +85,11 @@ test('user text is escaped in title, caption and company', () => {
   assert.match(html, /A&amp;B/);
   assert.match(html, /<figcaption>&lt;i&gt;<\/figcaption>/);
 });
+
+test('renderVisit fills each slot once, so slot text cannot inject into another slot', () => {
+  const v = { ...base, pageTitle: 'A{{description}}', description: 'D{{main}}' };
+  const out = renderVisit(v, SHELL);
+  assert.match(out, /^<title>A\{\{description\}\} — /);
+  assert.match(out, /content="D\{\{main\}\}" \/>/);
+  assert.equal(out.split('PAGE BANNER').length - 1, 1);
+});

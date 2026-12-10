@@ -31,12 +31,21 @@ export function decodePath(p) {
   return String(p).replace(/%20/g, ' ');
 }
 
-const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&nbsp;': ' ' };
 
+function codePointChar(n) {
+  return n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : '';
+}
+
+// Strip tags and decode entities in a single pass, so &amp;nbsp; stays "&nbsp;".
 export function plainText(html) {
   return String(html)
+    .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]*>/g, '')
-    .replace(/&(amp|lt|gt|quot|#39);/g, (m) => ENT[m])
+    .replace(/&(?:amp|lt|gt|quot|nbsp|#\d+|#[xX][0-9a-fA-F]+);/g, (m) => {
+      if (ENT[m]) return ENT[m];
+      return codePointChar(m[2] === 'x' || m[2] === 'X' ? parseInt(m.slice(3, -1), 16) : parseInt(m.slice(2, -1), 10));
+    })
     .replace(/\s+/g, ' ')
     .trim();
 }

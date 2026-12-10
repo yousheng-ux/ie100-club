@@ -11,6 +11,12 @@ function reEsc(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+// Make a path safe inside url('…') inside a style="…" attribute. Existing % escapes are kept.
+const URL_ENC = { "'": '%27', '"': '%22', '(': '%28', ')': '%29', '\\': '%5C', '<': '%3C', '>': '%3E', ' ': '%20' };
+function cssUrlSafe(value) {
+  return String(value).replace(/['"()\\<> ]/g, (c) => URL_ENC[c]);
+}
+
 function locate(source, key, kind) {
   const attr = ATTR[kind];
   if (!attr) throw new Error('unknown kind: ' + kind);
@@ -52,7 +58,7 @@ export function splice(source, key, kind, value) {
       open = open.replace(/\ssrc="[^"]*"/, () => ' src="' + escapeHtml(value) + '"');
     } else {
       if (!/url\((['"]?)[^'")]*\1\)/.test(open)) throw new Error('no background-image url: ' + key);
-      open = open.replace(/url\((['"]?)[^'")]*\1\)/, () => "url('" + String(value).replace(/'/g, '%27') + "')");
+      open = open.replace(/url\((['"]?)[^'")]*\1\)/, () => "url('" + cssUrlSafe(value) + "')");
     }
     return source.slice(0, openStart) + open + source.slice(openEnd);
   }

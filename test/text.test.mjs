@@ -68,3 +68,10 @@ test('splitPaste splits on blank lines, or on every line when there are none', (
   assert.deepEqual(splitPaste('一\n二\n\n'), ['一', '二']);
   assert.deepEqual(splitPaste('  '), []);
 });
+
+test('plainText decodes &nbsp; and numeric entities in one pass, and turns <br> into a space', () => {
+  assert.equal(plainText('a&nbsp;b'), 'a b');
+  assert.equal(plainText('&#65;&#x42;&#x1F600;'), 'AB😀');
+  assert.equal(plainText('&amp;nbsp; &amp;#65;'), '&nbsp; &#65;');
+  assert.equal(plainText('一行<br>二行<br/>三行<br />四行'), '一行 二行 三行 四行');
+});

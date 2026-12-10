@@ -55,3 +55,13 @@ test('renderVisitsHtml puts the newest visible visit between the cover markers',
   const out = renderVisitsHtml(src, [v('a', '2026-01'), v('b', '2026-02')]);
   assert.match(out, /^a<!-- cover:start -->\n {6}<article class="visit-cover reveal">[\s\S]*visit-b\.html[\s\S]*<\/article>\n {6}<!-- cover:end -->b$/);
 });
+
+test('renderVisitsJs keeps a title containing */ from ending the marker region early', () => {
+  const src = 'var VISITS = /* VISITS:start */[]/* VISITS:end */;\ntail';
+  const title = '坏*/标题 /* VISITS:end */ 尾';
+  const out = renderVisitsJs(src, [v('a', '2026-01', { title })]);
+  assert.ok(out.endsWith('/* VISITS:end */;\ntail'));
+  const json = out.slice(out.indexOf('/* VISITS:start */') + 18, out.lastIndexOf('/* VISITS:end */'));
+  assert.ok(!json.includes('*/'));
+  assert.equal(JSON.parse(json)[0].title, title);
+});

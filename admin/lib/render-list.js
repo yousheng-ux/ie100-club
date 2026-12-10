@@ -46,7 +46,8 @@ function between(source, start, end, insert) {
 
 export function renderVisitsJs(source, visits) {
   const cards = sortVisits(visits).map((v, i) => toCard(v, i === 0));
-  const json = JSON.stringify(cards, null, 2).split('\n').join('\n  ');
+  // "*\/" is the same string in JS, but cannot close the marker comment.
+  const json = JSON.stringify(cards, null, 2).split('\n').join('\n  ').replace(/\*\//g, '*\\/');
   return between(source, START, END, json);
 }
 
