@@ -769,6 +769,8 @@
     /* image sizes chosen in the admin: 大 = no class, 中 = size-m, 小 = size-s (on .visit-fig or .visit-pair) */
     .visit-prose .size-m { width: 75%; margin-left: auto; margin-right: auto; }
     .visit-prose .size-s { width: 50%; margin-left: auto; margin-right: auto; }
+    .visit-prose .align-l { margin-left: 0; }
+    .visit-prose .align-r { margin-right: 0; }
 
     @media (max-width: 1023px) {
       .visit-grid { grid-template-columns: repeat(2, 1fr); }

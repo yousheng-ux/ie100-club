@@ -93,3 +93,14 @@ test('renderVisit fills each slot once, so slot text cannot inject into another 
   assert.match(out, /content="D\{\{main\}\}" \/>/);
   assert.equal(out.split('PAGE BANNER').length - 1, 1);
 });
+
+test('align l/r adds align-l / align-r to 中 and 小 only; centre and 大 add nothing', () => {
+  const img = (size, align) => ({ type: 'image', size, align, images: [{ src: 'x-web.jpg' }] });
+  const pair = { type: 'image', size: 's', align: 'r', images: [{ src: 'a-web.jpg' }, { src: 'b-web.jpg' }] };
+  const html = renderMain({ ...base, blocks: [img('m', 'l'), img('s', 'c'), img('l', 'r'), pair] });
+  assert.match(html, /<figure class="visit-fig size-m align-l">/);
+  assert.match(html, /<figure class="visit-fig size-s">/);
+  assert.match(html, /<figure class="visit-fig">\n/);
+  assert.match(html, /<div class="visit-pair size-s align-r">/);
+  assert.doesNotMatch(html, /align-c|align-undefined/);
+});

@@ -21,8 +21,10 @@ export function firstImageOf(v) {
   return null;
 }
 
-function sizeClass(size) {
-  return size === 'm' ? ' size-m' : size === 's' ? ' size-s' : '';
+// 中 / 小 can sit left or right of the column (no text wrap); 大 fills it, so align is ignored.
+function sizeClass(size, align) {
+  if (size !== 'm' && size !== 's') return '';
+  return ' size-' + size + (align === 'l' || align === 'r' ? ' align-' + align : '');
 }
 
 function imgTag(img, ratio, lazy) {
@@ -55,7 +57,7 @@ function renderBlocks(v) {
         I + '</blockquote>');
     } else if (b.type === 'image' && b.images && b.images.length === 1) {
       const img = b.images[0];
-      out.push(I + '<figure class="visit-fig' + sizeClass(b.size) + '">\n' +
+      out.push(I + '<figure class="visit-fig' + sizeClass(b.size, b.align) + '">\n' +
         I + '  ' + imgTag(img, b.ratio, !firstImage) + '\n' +
         (img.caption ? I + '  ' + caption(img) + '\n' : '') +
         I + '</figure>');
@@ -66,7 +68,7 @@ function renderBlocks(v) {
         firstImage = false;
         return f;
       });
-      out.push(I + '<div class="visit-pair' + sizeClass(b.size) + '">\n' + figs.join('\n') + '\n' + I + '</div>');
+      out.push(I + '<div class="visit-pair' + sizeClass(b.size, b.align) + '">\n' + figs.join('\n') + '\n' + I + '</div>');
     }
   }
   return out.join('\n\n');
