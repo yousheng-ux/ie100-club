@@ -68,7 +68,12 @@
       "align": "l"
     }
   ],
-  "hidden": false,
-  "updatedAt": "2026-12-14T03:17:16.117Z",
-  "updatedBy": "yousheng"
+  "hidden": true,
+  "updatedAt": "2026-12-14T03:18:44.871Z",
+  "updatedBy": "yousheng",
+  "trash": {
+    "at": "2026-12-14T03:18:44.871Z",
+    "by": "yousheng",
+    "wasHidden": false
+  }
 }
