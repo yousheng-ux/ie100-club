@@ -7,6 +7,17 @@
 (function () {
   var VISITS = /* VISITS:start */[
     {
+      "href": "visit-2026-12-14.html",
+      "title": "IE100企业参访之走进广州博依特智能共探流程工业数智化新机遇!",
+      "company": "广州博依特智能",
+      "host": "",
+      "ind": "地产建筑",
+      "reg": "中国大陆",
+      "date": "12月14日",
+      "img": "Event%20Photos/企业参访/2026-12-14/28fb930a-web.jpg",
+      "featured": true
+    },
+    {
       "href": "visit-boyite.html",
       "title": "IE100企业参访之走进广州博依特智能，共探流程工业数智化新机遇",
       "company": "广州博依特智能",
@@ -14,8 +25,7 @@
       "ind": "科技创新",
       "reg": "中国大陆",
       "date": "11月13日",
-      "img": "Event%20Photos/企业参访/广州博依特智能/by-1-web.jpg",
-      "featured": true
+      "img": "Event%20Photos/企业参访/广州博依特智能/by-1-web.jpg"
     },
     {
       "href": "visit-gangbo.html",
